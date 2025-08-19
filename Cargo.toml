@@ -1,0 +1,21 @@
+[package]
+name = "kiwavi"
+version = "0.1.0"
+edition = "2024"
+description = "A secure TOTP-based key derivation system using user salts"
+license = "Apache-2.0"
+repository = "https://github.com/aibunny/kiwavi"
+documentation = "https://docs.rs/kiwavi"
+keywords = ["totp", "crypto", "security", "webauthn"]
+categories = ["cryptography", "authentication"]
+readme = "README.md"
+
+[dependencies]
+base32 = "0.5.1"
+data-encoding = "2.9.0"
+sha2 = "0.10.9"
+totp-rs = "5.7.0"
+urlencoding = "2.1.3"
+
+
+
