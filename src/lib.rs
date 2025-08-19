@@ -282,7 +282,7 @@ impl Kiwavi {
 
     fn derive_correct_value(&self) -> [u8; 32] {
         let mut hasher = Sha256::new();
-        hasher.update(&self.derivation_seed);
+        hasher.update(self.derivation_seed);
         hasher.update(self.totp.get_secret_base32().as_bytes());
         hasher.update(b"correct_derivation");
         hasher.finalize().into()
@@ -290,7 +290,7 @@ impl Kiwavi {
 
     fn generate_wrong_value(&self, wrong_code: &str) -> [u8; 32] {
         let mut hasher = Sha256::new();
-        hasher.update(&self.wrong_value_seed);
+        hasher.update(self.wrong_value_seed);
         hasher.update(wrong_code.as_bytes());
 
         // Add time component so wrong values change over time
@@ -299,7 +299,7 @@ impl Kiwavi {
             .unwrap()
             .as_secs()
             / 30;
-        hasher.update(&time_window.to_be_bytes());
+        hasher.update(time_window.to_be_bytes());
 
         hasher.finalize().into()
     }
@@ -316,9 +316,9 @@ pub enum KiwaviError {
 impl std::fmt::Display for KiwaviError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            KiwaviError::TotpError(msg) => write!(f, "TOTP error: {}", msg),
-            KiwaviError::InvalidHexString(msg) => write!(f, "Invalid hex string: {}", msg),
-            KiwaviError::InvalidInput(msg) => write!(f, "Invalid input: {}", msg),
+            KiwaviError::TotpError(msg) => write!(f, "TOTP error: {msg}"),
+            KiwaviError::InvalidHexString(msg) => write!(f, "Invalid hex string: {msg}"),
+            KiwaviError::InvalidInput(msg) => write!(f, "Invalid input: {msg}"),
         }
     }
 }
@@ -353,6 +353,6 @@ fn hex_to_bytes_vec(hex: &str) -> Result<Vec<u8>, KiwaviError> {
 fn bytes_to_hex(bytes: &[u8]) -> String {
     bytes
         .iter()
-        .map(|b| format!("{:02X}", b))
+        .map(|b| format!("{b:02X}"))
         .collect::<String>()
 }
