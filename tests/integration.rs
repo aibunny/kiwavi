@@ -86,7 +86,7 @@ mod tests {
         let kiwavi = Kiwavi::new("test_salt", app_config).unwrap();
 
         let qr = kiwavi.get_setup_qr();
-        println!("{}", qr.clone().to_string());
+
         assert!(qr.starts_with("otpauth://totp/"));
         assert!(qr.contains("KIWAVI"));
         assert!(qr.contains("bunny%40theaibunny.com"));

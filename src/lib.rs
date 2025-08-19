@@ -342,7 +342,7 @@ fn hex_to_bytes_vec(hex: &str) -> Result<Vec<u8>, KiwaviError> {
                 KiwaviError::InvalidHexString("Invalid UTF-8 in hex string".to_string())
             })?;
             let byte = u8::from_str_radix(hex_byte, 16).map_err(|_| {
-                KiwaviError::InvalidHexString(format!("Invalid hex byte: {}", hex_byte))
+                KiwaviError::InvalidHexString(format!("Invalid hex byte: {hex_byte}"))
             })?;
             bytes.push(byte);
         }
@@ -351,8 +351,5 @@ fn hex_to_bytes_vec(hex: &str) -> Result<Vec<u8>, KiwaviError> {
 }
 
 fn bytes_to_hex(bytes: &[u8]) -> String {
-    bytes
-        .iter()
-        .map(|b| format!("{b:02X}"))
-        .collect::<String>()
+    bytes.iter().map(|b| format!("{b:02X}")).collect::<String>()
 }
