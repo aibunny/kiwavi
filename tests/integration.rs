@@ -22,11 +22,20 @@ mod tests {
         let kiwavi4 = Kiwavi::new(string_salt, app_config).unwrap();
 
         // First three should produce same values (all zeros)
-        assert_eq!(kiwavi1.preview_derived_value(), kiwavi2.preview_derived_value());
-        assert_eq!(kiwavi2.preview_derived_value(), kiwavi3.preview_derived_value());
+        assert_eq!(
+            kiwavi1.preview_derived_value(),
+            kiwavi2.preview_derived_value()
+        );
+        assert_eq!(
+            kiwavi2.preview_derived_value(),
+            kiwavi3.preview_derived_value()
+        );
 
         // String salt should be different
-        assert_ne!(kiwavi1.preview_derived_value(), kiwavi4.preview_derived_value());
+        assert_ne!(
+            kiwavi1.preview_derived_value(),
+            kiwavi4.preview_derived_value()
+        );
     }
 
     #[test]
@@ -35,10 +44,9 @@ mod tests {
 
         // Simulate typical WebAuthn PRF salt
         let prf_salt = [
-            0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0,
-            0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88,
-            0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x00, 0x11,
-            0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99
+            0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0xde, 0xf0, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+            0x77, 0x88, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x00, 0x11, 0x22, 0x33, 0x44, 0x55,
+            0x66, 0x77, 0x88, 0x99,
         ];
 
         let kiwavi = Kiwavi::from_prf_salt(prf_salt, app_config).unwrap();
@@ -83,5 +91,4 @@ mod tests {
         assert!(qr.contains("KIWAVI"));
         assert!(qr.contains("bunny%40theaibunny.com"));
     }
-
 }

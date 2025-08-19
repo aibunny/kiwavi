@@ -36,9 +36,9 @@
 //! }
 //! ```
 
-use totp_rs::{Algorithm, TOTP};
 use sha2::{Digest, Sha256};
 use std::time::{SystemTime, UNIX_EPOCH};
+use totp_rs::{Algorithm, TOTP};
 
 /// Configuration for the application/service using Kiwavi
 #[derive(Debug, Clone)]
@@ -160,14 +160,15 @@ impl Kiwavi {
 
     /// Create Kiwavi from base64 string
     pub fn from_base64(b64_salt: &str, app_config: AppConfig) -> Result<Self, KiwaviError> {
-
         // Simple base64 decode (you might want to add base64 crate for production)
         let cleaned = b64_salt.replace(&['+', '/', '='][..], "");
         if cleaned.chars().all(|c| c.is_ascii_alphanumeric()) {
             // For now, treat as string - add proper base64 decoding with base64 crate
             Self::new(b64_salt, app_config)
         } else {
-            Err(KiwaviError::InvalidInput("Invalid base64 string".to_string()))
+            Err(KiwaviError::InvalidInput(
+                "Invalid base64 string".to_string(),
+            ))
         }
     }
     /// Create a new Kiwavi instance from user salt and app configuration
@@ -185,11 +186,12 @@ impl Kiwavi {
 
         let totp = TOTP::new(
             Algorithm::SHA1,
-            6, // 6 digits
-            1, // 1 step
+            6,  // 6 digits
+            1,  // 1 step
             30, // 30 second window
             totp_secret.clone(),
-        ).map_err(|e| KiwaviError::TotpError(e.to_string()))?;
+        )
+        .map_err(|e| KiwaviError::TotpError(e.to_string()))?;
 
         // Create derivation seed for correct values
         let mut hasher = Sha256::new();
@@ -232,11 +234,13 @@ impl Kiwavi {
         }
     }
 
-
     /// Get the QR code URL for setting up the authenticator app
     pub fn get_setup_qr(&self) -> String {
         let secret_b32 = self.totp.get_secret_base32();
-        let label = format!("{}:{}", self.app_config.name, self.app_config.user_identifier);
+        let label = format!(
+            "{}:{}",
+            self.app_config.name, self.app_config.user_identifier
+        );
 
         format!(
             "otpauth://totp/{}?secret={}&issuer={}&algorithm=SHA1&digits=6&period=30",
@@ -293,7 +297,8 @@ impl Kiwavi {
         let time_window = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap()
-            .as_secs() / 30;
+            .as_secs()
+            / 30;
         hasher.update(&time_window.to_be_bytes());
 
         hasher.finalize().into()
@@ -325,16 +330,20 @@ impl std::error::Error for KiwaviError {}
 fn hex_to_bytes_vec(hex: &str) -> Result<Vec<u8>, KiwaviError> {
     let hex = hex.trim_start_matches("0x");
     if hex.len() % 2 != 0 {
-        return Err(KiwaviError::InvalidHexString("Hex string must have even length".to_string()));
+        return Err(KiwaviError::InvalidHexString(
+            "Hex string must have even length".to_string(),
+        ));
     }
 
     let mut bytes = Vec::with_capacity(hex.len() / 2);
     for chunk in hex.as_bytes().chunks(2) {
         if chunk.len() == 2 {
-            let hex_byte = std::str::from_utf8(chunk)
-                .map_err(|_| KiwaviError::InvalidHexString("Invalid UTF-8 in hex string".to_string()))?;
-            let byte = u8::from_str_radix(hex_byte, 16)
-                .map_err(|_| KiwaviError::InvalidHexString(format!("Invalid hex byte: {}", hex_byte)))?;
+            let hex_byte = std::str::from_utf8(chunk).map_err(|_| {
+                KiwaviError::InvalidHexString("Invalid UTF-8 in hex string".to_string())
+            })?;
+            let byte = u8::from_str_radix(hex_byte, 16).map_err(|_| {
+                KiwaviError::InvalidHexString(format!("Invalid hex byte: {}", hex_byte))
+            })?;
             bytes.push(byte);
         }
     }
@@ -342,7 +351,8 @@ fn hex_to_bytes_vec(hex: &str) -> Result<Vec<u8>, KiwaviError> {
 }
 
 fn bytes_to_hex(bytes: &[u8]) -> String {
-    bytes.iter()
+    bytes
+        .iter()
         .map(|b| format!("{:02X}", b))
         .collect::<String>()
 }
