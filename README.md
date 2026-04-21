@@ -4,12 +4,12 @@ A secure TOTP-based key derivation system that generates deterministic values fr
 
 ## Features
 
-- **🔒 Secure**: Never stores derived values or secrets in plaintext memory
-- **🔄 Deterministic**: Same salt + app config = same derived value
-- **📱 Standard TOTP**: Compatible with Google Authenticator, Authy, etc.
-- **🎯 Unique per User**: Different salts produce completely different values
-- **⚡ Zero Dependencies on Storage**: All values derived on-demand
-- **🛡️ Wrong Value Protection**: Returns believable but wrong values for incorrect TOTP codes
+- ** Secure**: Never stores derived values or secrets in plaintext memory
+- ** Deterministic**: Same salt + app config = same derived value
+- ** Standard TOTP**: Compatible with Google Authenticator, Authy, etc.
+- ** Unique per User**: Different salts produce completely different values
+- ** Zero Dependencies on Storage**: All values derived on-demand
+- ** Wrong Value Protection**: Returns believable but wrong values for incorrect TOTP codes
 
 ## Use Cases
 
@@ -23,7 +23,7 @@ Kiwavi is perfect for:
 
 Kiwavi accepts various salt formats for maximum flexibility:
 
-### 🚀 **Most Efficient (Recommended)**
+###  **Most Efficient (Recommended)**
 ```rust
 // 32-byte arrays from crypto.getRandomValues() - zero-copy
 let prf_salt: [u8; 32] = get_from_webauthn_prf(); // Your WebAuthn PRF salt
@@ -43,7 +43,7 @@ let kiwavi = Kiwavi::from_hex("a1b2c3d4...", app_config)?;
 let kiwavi = Kiwavi::new(your_salt_vec, app_config)?;
 ```
 
-### 🐌 **Functional but Slower**
+###  **Functional but Slower**
 ```rust  
 // String salts - require UTF-8 processing
 let kiwavi = Kiwavi::new("user_salt_string", app_config)?;
@@ -155,14 +155,14 @@ Result of TOTP validation:
 
 ## Security Properties
 
-### ✅ What Kiwavi Protects Against
+### What Kiwavi Protects Against
 
 - **Memory dumps**: Derived values are never stored, only computed on-demand
 - **Storage attacks**: No sensitive data in databases or files
 - **Brute force**: Wrong TOTP codes get believable but useless values
 - **Rainbow tables**: Each user salt produces unique value space
 
-### ⚠️ What You Must Protect
+### What You Must Protect
 
 - **User salts**: Keep these secure and consistent per user
 - **TOTP secrets**: Users must secure their authenticator apps
